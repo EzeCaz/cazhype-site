@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #16121a;
+  --ink-2: #1e1822;
+  --ink-3: #241d29;
+  --turquoise: #4ff0f3;
+  --magenta: #ff01f8;
+  --blue: #3677eb;
+  --blush: #f8c3d0;
+  --lavender: #e2b4f2;
+  --line: rgba(255, 255, 255, 0.1);
+}
+
+html,
+body {
+  background: var(--ink);
+  color: #fff;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Admin scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 240, 243, 0.3) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(79, 240, 243, 0.25);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(79, 240, 243, 0.45);
+  background-clip: padding-box;
+}
+
+/* Brand gradient text */
+.grad-text {
+  background: linear-gradient(100deg, var(--turquoise), var(--blue) 35%, var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-bg {
+  background: linear-gradient(120deg, var(--blue), var(--turquoise) 50%, var(--magenta));
+}
+
+/* Custom focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 2px;
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>2026 Strategic SPO Report — CazHype</title>
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FEFEFC;--ink:#16121A;--ink-2:#1E1822;--charcoal:#333;
+  --muted:#6B6470;--turquoise:#4FF0F3;--red:#FF3554;--magenta:#FF01F8;
+  --magenta-2:#E04BFF;--blue:#3677EB;--blue-2:#5B8FF2;--blush:#F8C3D0;
+  --lavender:#E2B4F2;--white:#FFFFFF;--line:rgba(22,18,26,.10);
+  --line-2:rgba(255,255,255,.14);--r:22px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--turquoise);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--turquoise);display:inline-block}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:16px;padding:16px 30px;border-radius:60px;cursor:pointer;border:none;transition:transform .25s var(--ease),box-shadow .25s;white-space:nowrap}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-primary{background:linear-gradient(120deg,var(--blue),var(--turquoise) 50%,var(--magenta));color:#fff;box-shadow:0 14px 34px -12px rgba(79,240,243,.5)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(79,240,243,.7)}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(22,18,26,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1px 0 var(--line-2);padding:14px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo-anim{display:block;width:168px;height:46px;background:linear-gradient(135deg,#3677EB 0%,#4FF0F3 28%,#FF01F8 56%,#3677EB 100%);background-size:300% 300%;-webkit-mask:url('assets/cazhype-logo.png') no-repeat center / contain;mask:url('assets/cazhype-logo.png') no-repeat center / contain;animation:logoFlow 6s linear infinite}
+@keyframes logoFlow{0%{background-position:0% 0%}100%{background-position:300% 300%}}
+.nav-back{font-size:14px;font-weight:500;color:var(--turquoise);display:flex;align-items:center;gap:8px;transition:color .2s}
+.nav-back:hover{color:#fff}
+
+/* Hero + Form two-column */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;
+  background:radial-gradient(900px 600px at 78% -5%,rgba(54,119,235,.18),transparent 60%),radial-gradient(800px 700px at 12% 20%,rgba(226,180,242,.15),transparent 60%),var(--ink)}
+#bg-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.4;pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,240,243,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,240,243,.04) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%);pointer-events:none}
+.hero-inner{position:relative;z-index:3;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero-copy .eyebrow{margin-bottom:24px}
+.hero h1{font-size:clamp(36px,5vw,64px);color:#fff;margin-bottom:20px;text-align:left}
+.hero h1 .grad{background:linear-gradient(100deg,var(--turquoise),var(--blue) 35%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px rgba(79,240,243,.3))}
+.hero .sub{font-size:19px;color:rgba(255,255,255,.7);max-width:520px;margin:0 0 16px}
+.hero .tagline{font-family:'Space Grotesk';font-weight:600;font-size:20px;color:var(--turquoise);margin-bottom:36px}
+.hero-stats{display:flex;gap:30px;margin-bottom:0;flex-wrap:wrap}
+.hero-stat{text-align:left}
+.hero-stat .n{font-family:'Space Grotesk';font-weight:700;font-size:34px;background:linear-gradient(100deg,var(--turquoise),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stat .l{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* Form card */
+.form-card{background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:28px;padding:36px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.form-card h2{font-size:26px;color:#fff;margin-bottom:6px}
+.form-card .desc{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:26px}
+.fgroup{margin-bottom:16px}
+.fgroup label{display:block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--turquoise);margin-bottom:7px}
+.fgroup input{width:100%;padding:14px 16px;border:1.5px solid var(--line-2);border-radius:12px;font-family:'Inter';font-size:14px;background:rgba(0,0,0,.25);color:#fff;transition:.25s var(--ease)}
+.fgroup input::placeholder{color:rgba(255,255,255,.3)}
+.fgroup input:focus{outline:none;border-color:var(--turquoise);background:rgba(0,0,0,.4);box-shadow:0 0 0 4px rgba(79,240,243,.1)}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px;font-size:16px;padding:16px 28px}
+.form-note{font-size:11px;color:rgba(255,255,255,.4);text-align:center;margin-top:14px}
+
+/* Footer */
+.footer{text-align:center;padding:40px 0 30px;border-top:1px solid var(--line-2)}
+.footer p{font-size:13px;color:rgba(255,255,255,.4)}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero h1{text-align:left}
+}
+@media(max-width:680px){
+  .hero{padding:100px 0 60px}
+  .form-card{padding:28px 22px}
+  .hero-stats{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo"><span class="logo-anim" role="img" aria-label="Casual Hype"></span></a>
+    <a href="index.html" class="nav-back">← Back to site</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">2026 Strategic SPO Report</span>
+      <h1>Intelligence-Led<br><span class="grad">Supply Paths</span></h1>
+      <p class="sub">This is the most explosive, eye-opening report you will read.</p>
+      <p class="tagline">A 15-page wake-up call that shows exactly how the smartest teams are flipping the script.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n">15</div><div class="l">Pages</div></div>
+        <div class="hero-stat"><div class="n">7</div><div class="l">CTV Platforms</div></div>
+        <div class="hero-stat"><div class="n">17</div><div class="l">Placements</div></div>
+      </div>
+    </div>
+    <div class="form-card" id="formCard">
+      <h2>Download the full report</h2>
+      <p class="desc">Fill in your details — the full 15-page PDF will download instantly.</p>
+      <form id="spoForm" action="/api/leads" method="POST">
+        <input type="hidden" name="sourceUrl" value="" id="sourceUrl" />
+        <input type="hidden" name="formType" value="spo-report" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <div class="fgroup"><label>Full Name</label><input type="text" name="name" placeholder="Jane Doe" required></div>
+        <div class="fgroup"><label>Email</label><input type="email" name="email" placeholder="jane@brand.com" required></div>
+        <div class="fgroup"><label>Company Name</label><input type="text" name="company" placeholder="Your Company Ltd" required></div>
+        <div class="fgroup"><label>Company Website URL</label><input type="url" name="website" placeholder="https://yourcompany.com" required></div>
+        <button type="submit" class="btn btn-primary">Download the full report <span class="arr">→</span></button>
+        <p class="form-note">We'll send the report to your inbox and may contact you about CazHype solutions.</p>
+      </form>
+    </div>
+  </div>
+</header>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 CazHype · Casual Hype S.L. · Barcelona, Spain</p>
+  </div>
+</footer>
+
+<script>
+// Background canvas — particle network
+(function(){
+  var c=document.getElementById('bg-canvas'),ctx=c.getContext('2d'),W,H,parts=[];
+  var COLORS=['#FF01F8','#3677EB','#4FF0F3'];
+  function resize(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
+  function init(){
+    resize();parts=[];var n=Math.min(40,Math.floor(W/40));
+    for(var i=0;i<n;i++)parts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3*devicePixelRatio,vy:(Math.random()-.5)*.3*devicePixelRatio,r:(Math.random()*2+1)*devicePixelRatio,c:COLORS[Math.floor(Math.random()*COLORS.length)]});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++)for(var j=i+1;j<parts.length;j++){
+      var a=parts[i],b=parts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120*devicePixelRatio){ctx.strokeStyle='rgba(79,240,243,'+(1-d/(120*devicePixelRatio))*.15+')';ctx.lineWidth=devicePixelRatio*.5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+    }
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=8*devicePixelRatio;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.shadowBlur=0});
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize',init);init();draw();
+})();
+
+// Form: POST JSON to /api/leads, redirect to thank-you (auto-downloads PDF)
+(function(){
+  var form=document.getElementById('spoForm');
+  var src=document.getElementById('sourceUrl');
+  // Capture source URL
+  src.value=window.location.href;
+  // AJAX submit for better UX
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=form.querySelector('button[type=submit]');
+    var orig=btn.innerHTML;
+    btn.innerHTML='Sending…';
+    btn.style.opacity='.6';
+    var payload={
+      name: form.elements['name'].value,
+      email: form.elements['email'].value,
+      company: form.elements['company'].value,
+      website: form.elements['website'].value,
+      message: '',
+      sourceUrl: window.location.href,
+      formType: 'spo-report'
+    };
+    fetch('/api/leads',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    })
+      .then(function(r){return r.ok?r.json():Promise.reject(r);})
+      .then(function(){window.location.href='thank-you.html';})
+      .catch(function(){
+        btn.innerHTML=orig;btn.style.opacity='1';
+        alert('Sorry, something went wrong. Please email us at partners@cazhype.com.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
