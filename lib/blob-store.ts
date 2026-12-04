@@ -1,15 +1,14 @@
 // Managed-file storage layer.
 //
-// Uses Vercel Blob when BLOB_READ_WRITE_TOKEN is a real token.
-// Falls back to a local file-system store when Blob is unavailable
-// (e.g. in local dev / sandbox with a placeholder token).
+// Uses PostgreSQL (same Supabase instance as leads) for persistence.
+// Falls back to local file-system store when Postgres is unavailable
+// (e.g. in local dev / sandbox).
 
 import { promises as fs } from "fs";
 import path from "path";
-import type { ListBlobResult } from "@vercel/blob";
+import { Pool } from "pg";
 import { DEFAULT_FILES } from "./defaults";
 
-const PREFIX = "managed/";
 const LOCAL_DIR = path.join(process.cwd(), "data", "files");
 
 export interface ManagedFileMeta {
@@ -19,29 +18,71 @@ export interface ManagedFileMeta {
   isDefault: boolean;
 }
 
-function hasRealBlob(): boolean {
-  const token = process.env.BLOB_READ_WRITE_TOKEN ?? "";
-  if (!token) return false;
-  if (token === "placeholder") return false;
-  // Vercel Blob tokens are long; a placeholder is short.
-  return token.length > 20;
+// ---------- Postgres connection ----------
+
+function postgresUrl(): string {
+  return (
+    process.env.POSTGRES_URL ??
+    process.env.POSTGRES_PRISMA_URL ??
+    process.env.DATABASE_URL ??
+    ""
+  );
 }
 
-let cachedMode: "blob" | "local" | null = null;
+function hasRealPostgres(): boolean {
+  const url = postgresUrl();
+  if (!url) return false;
+  if (url === "postgresql://placeholder") return false;
+  if (!/^postgres(ql)?:\/\//.test(url)) return false;
+  try {
+    const u = new URL(url);
+    return Boolean(u.hostname && u.hostname !== "placeholder");
+  } catch {
+    return false;
+  }
+}
 
-async function detectMode(): Promise<"blob" | "local"> {
+let pool: Pool | null = null;
+
+async function getPool(): Promise<Pool> {
+  if (pool) return pool;
+  pool = new Pool({
+    connectionString: postgresUrl(),
+    ssl: false,
+    max: 3,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 15000,
+  });
+  return pool;
+}
+
+let cachedMode: "postgres" | "local" | null = null;
+
+async function detectMode(): Promise<"postgres" | "local"> {
   if (cachedMode) return cachedMode;
-  if (!hasRealBlob()) {
+  if (!hasRealPostgres()) {
     cachedMode = "local";
     return cachedMode;
   }
-  // Probe: try a list with a tiny prefix. If it throws, fall back.
   try {
-    const { list } = await import("@vercel/blob");
-    await list({ prefix: PREFIX, limit: 1 });
-    cachedMode = "blob";
+    const p = await getPool();
+    const client = await p.connect();
+    try {
+      await client.query("SELECT 1");
+      // Ensure managed_files table exists
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS managed_files (
+          name VARCHAR(255) PRIMARY KEY,
+          content TEXT NOT NULL,
+          updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+      `);
+      cachedMode = "postgres";
+    } finally {
+      client.release();
+    }
   } catch (err) {
-    console.warn("[blob] Vercel Blob unavailable, falling back to local store:", err);
+    console.warn("[files] Postgres unavailable, falling back to local store:", err);
     cachedMode = "local";
   }
   return cachedMode;
@@ -50,7 +91,6 @@ async function detectMode(): Promise<"blob" | "local"> {
 // ---------- local file-system store ----------
 
 function localPath(name: string): string {
-  // name is validated by caller (alphanum + . _ -); safe as a filename.
   return path.join(LOCAL_DIR, name);
 }
 
@@ -97,21 +137,27 @@ async function listLocalOverrides(): Promise<string[]> {
 /** Get an override file (if any). Returns null when no override exists. */
 export async function getOverride(name: string): Promise<ManagedFileMeta | null> {
   const mode = await detectMode();
-  if (mode === "blob") {
+  if (mode === "postgres") {
     try {
-      const { head } = await import("@vercel/blob");
-      const meta = await head(`${PREFIX}${name}`);
-      if (!meta) return null;
-      const res = await fetch(meta.url);
-      const content = await res.text();
-      return {
-        name,
-        content,
-        updatedAt: meta.uploadedAt.toISOString(),
-        isDefault: false,
-      };
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        const { rows } = await client.query(
+          "SELECT name, content, to_char(updated_at, 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') as updated_at FROM managed_files WHERE name = $1",
+          [name],
+        );
+        if (rows.length === 0) return null;
+        return {
+          name: rows[0].name,
+          content: rows[0].content,
+          updatedAt: rows[0].updated_at,
+          isDefault: false,
+        };
+      } finally {
+        client.release();
+      }
     } catch (err) {
-      console.error("[blob] getOverride failed, falling back to local:", err);
+      console.error("[files] Postgres getOverride failed, falling back to local:", err);
       cachedMode = "local";
     }
   }
@@ -134,24 +180,28 @@ export async function getEffectiveFile(name: string): Promise<ManagedFileMeta> {
 /** Upsert an override file. */
 export async function putFile(name: string, content: string): Promise<ManagedFileMeta> {
   const mode = await detectMode();
-  if (mode === "blob") {
+  if (mode === "postgres") {
     try {
-      const { put } = await import("@vercel/blob");
-      await put(`${PREFIX}${name}`, content, {
-        access: "public",
-        addRandomSuffix: false,
-        contentType: name.endsWith(".json")
-          ? "application/json; charset=utf-8"
-          : "text/plain; charset=utf-8",
-      });
-      return {
-        name,
-        content,
-        updatedAt: new Date().toISOString(),
-        isDefault: false,
-      };
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        await client.query(
+          `INSERT INTO managed_files (name, content, updated_at)
+           VALUES ($1, $2, CURRENT_TIMESTAMP)
+           ON CONFLICT (name) DO UPDATE SET content = $2, updated_at = CURRENT_TIMESTAMP`,
+          [name, content],
+        );
+        return {
+          name,
+          content,
+          updatedAt: new Date().toISOString(),
+          isDefault: false,
+        };
+      } finally {
+        client.release();
+      }
     } catch (err) {
-      console.error("[blob] putFile failed, falling back to local:", err);
+      console.error("[files] Postgres putFile failed, falling back to local:", err);
       cachedMode = "local";
     }
   }
@@ -172,16 +222,18 @@ export async function renameFile(name: string, newName: string): Promise<Managed
 /** Delete an override (restores default). */
 export async function deleteFile(name: string): Promise<void> {
   const mode = await detectMode();
-  if (mode === "blob") {
+  if (mode === "postgres") {
     try {
-      const { head, del } = await import("@vercel/blob");
-      const meta = await head(`${PREFIX}${name}`);
-      if (meta) {
-        await del(meta.url);
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        await client.query("DELETE FROM managed_files WHERE name = $1", [name]);
+        return;
+      } finally {
+        client.release();
       }
-      return;
     } catch (err) {
-      console.error("[blob] deleteFile failed, falling back to local:", err);
+      console.error("[files] Postgres deleteFile failed, falling back to local:", err);
       cachedMode = "local";
     }
   }
@@ -191,13 +243,27 @@ export async function deleteFile(name: string): Promise<void> {
 /** List all managed files (defaults + overrides), with effective content. */
 export async function listFiles(): Promise<{
   files: ManagedFileMeta[];
-  storage: "blob" | "local";
+  storage: "postgres" | "local";
 }> {
   const mode = await detectMode();
-  const overrideNames =
-    mode === "blob"
-      ? await listBlobOverrides()
-      : await listLocalOverrides();
+  let overrideNames: string[] = [];
+  if (mode === "postgres") {
+    try {
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        const { rows } = await client.query("SELECT name FROM managed_files ORDER BY name");
+        overrideNames = rows.map((r) => r.name);
+      } finally {
+        client.release();
+      }
+    } catch (err) {
+      console.error("[files] Postgres list failed:", err);
+      overrideNames = [];
+    }
+  } else {
+    overrideNames = await listLocalOverrides();
+  }
 
   const map = new Map<string, ManagedFileMeta>();
   // Defaults first
@@ -227,31 +293,6 @@ export async function listFiles(): Promise<{
   return { files, storage: mode };
 }
 
-async function listBlobOverrides(): Promise<string[]> {
-  try {
-    const mod = await import("@vercel/blob");
-    const list = mod.list;
-    const out: string[] = [];
-    let cursor: string | undefined = undefined;
-    let hasMore = false;
-    do {
-      const res: ListBlobResult = await list({ prefix: PREFIX, cursor, limit: 1000 });
-      for (const b of res.blobs) {
-        const name = b.pathname.startsWith(PREFIX)
-          ? b.pathname.slice(PREFIX.length)
-          : b.pathname;
-        if (name) out.push(name);
-      }
-      cursor = res.cursor;
-      hasMore = res.hasMore;
-    } while (hasMore && cursor);
-    return out;
-  } catch (err) {
-    console.error("[blob] list failed:", err);
-    return [];
-  }
-}
-
-export async function getStorageMode(): Promise<"blob" | "local"> {
+export async function getStorageMode(): Promise<"postgres" | "local"> {
   return detectMode();
 }

@@ -1,12 +1,12 @@
 // Lead storage layer.
 //
-// Uses Vercel Postgres when POSTGRES_URL points to a real database.
-// Falls back to a local JSON-file store when Postgres is unavailable
-// (e.g. in local dev / sandbox with a placeholder URL), so the app
-// always works and is previewable.
+// Uses PostgreSQL via the `pg` driver when POSTGRES_URL points to a real
+// database. Falls back to a local JSON-file store when Postgres is
+// unavailable (e.g. in local dev / sandbox), so the app always works.
 
 import { promises as fs } from "fs";
 import path from "path";
+import { Pool, type PoolClient } from "pg";
 
 export interface LeadRow {
   id: number;
@@ -42,14 +42,18 @@ export interface ListOpts {
 // ---------- storage mode detection ----------
 
 function postgresUrl(): string {
-  return process.env.POSTGRES_URL ?? process.env.POSTGRES_PRISMA_URL ?? "";
+  return (
+    process.env.POSTGRES_URL ??
+    process.env.POSTGRES_PRISMA_URL ??
+    process.env.DATABASE_URL ??
+    ""
+  );
 }
 
 function hasRealPostgres(): boolean {
   const url = postgresUrl();
   if (!url) return false;
   if (url === "postgresql://placeholder") return false;
-  // A real-looking postgres URL must start with postgres(ql):// and have a host.
   if (!/^postgres(ql)?:\/\//.test(url)) return false;
   try {
     const u = new URL(url);
@@ -59,7 +63,22 @@ function hasRealPostgres(): boolean {
   }
 }
 
+let pool: Pool | null = null;
 let cachedMode: "postgres" | "local" | null = null;
+
+async function getPool(): Promise<Pool> {
+  if (pool) return pool;
+  const url = postgresUrl();
+  // Supabase pooler uses their own CA — disable strict SSL verification
+  pool = new Pool({
+    connectionString: url,
+    ssl: false,
+    max: 3,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 15000,
+  });
+  return pool;
+}
 
 async function detectMode(): Promise<"postgres" | "local"> {
   if (cachedMode) return cachedMode;
@@ -69,9 +88,14 @@ async function detectMode(): Promise<"postgres" | "local"> {
   }
   // Try a trivial query to confirm connectivity.
   try {
-    const { sql } = await import("@vercel/postgres");
-    await sql`SELECT 1`;
-    cachedMode = "postgres";
+    const p = await getPool();
+    const client = await p.connect();
+    try {
+      await client.query("SELECT 1");
+      cachedMode = "postgres";
+    } finally {
+      client.release();
+    }
   } catch (err) {
     console.warn("[db] Postgres unavailable, falling back to local store:", err);
     cachedMode = "local";
@@ -106,46 +130,74 @@ async function writeLocal(store: LocalStore): Promise<void> {
   await fs.writeFile(LOCAL_FILE, JSON.stringify(store, null, 2), "utf-8");
 }
 
+const TS_FMT = `to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at`;
+
 // ---------- public API ----------
 
 export async function ensureSchema(): Promise<void> {
   const mode = await detectMode();
   if (mode !== "postgres") return;
-  const { sql } = await import("@vercel/postgres");
-  await sql`
-    CREATE TABLE IF NOT EXISTS leads (
-      id SERIAL PRIMARY KEY,
-      name VARCHAR(255),
-      email VARCHAR(255),
-      company VARCHAR(255),
-      website VARCHAR(500),
-      message TEXT,
-      source_url VARCHAR(500),
-      form_type VARCHAR(50),
-      ip_address VARCHAR(50),
-      user_agent TEXT,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    );
-  `;
+  const p = await getPool();
+  const client = await p.connect();
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS leads (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(255),
+        email VARCHAR(255),
+        company VARCHAR(255),
+        website VARCHAR(500),
+        message TEXT,
+        source_url VARCHAR(500),
+        form_type VARCHAR(50),
+        ip_address VARCHAR(50),
+        user_agent TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+  } finally {
+    client.release();
+  }
 }
 
 export async function createLead(input: NewLead): Promise<LeadRow> {
-  const mode = await detectMode();
-  if (mode === "postgres") {
+  // Always try Postgres first if configured, even if a previous probe failed
+  // (serverless cold starts can cause transient probe failures)
+  if (hasRealPostgres()) {
+    // Reset cache so we retry
+    cachedMode = null;
     try {
-      const { sql } = await import("@vercel/postgres");
-      const { rows } = await sql`
-        INSERT INTO leads (name, email, company, website, message, source_url, form_type, ip_address, user_agent)
-        VALUES (${input.name}, ${input.email}, ${input.company}, ${input.website}, ${input.message}, ${input.sourceUrl}, ${input.formType}, ${input.ipAddress}, ${input.userAgent})
-        RETURNING id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at;
-      `;
-      return rows[0] as LeadRow;
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        const { rows } = await client.query(
+          `INSERT INTO leads (name, email, company, website, message, source_url, form_type, ip_address, user_agent)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+           RETURNING id, name, email, company, website, message, source_url, form_type, ip_address, user_agent,
+                     to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at`,
+          [
+            input.name,
+            input.email,
+            input.company,
+            input.website,
+            input.message,
+            input.sourceUrl,
+            input.formType,
+            input.ipAddress,
+            input.userAgent,
+          ],
+        );
+        cachedMode = "postgres";
+        return rows[0] as LeadRow;
+      } finally {
+        client.release();
+      }
     } catch (err) {
-      console.error("[db] Postgres insert failed, falling back to local:", err);
+      console.error("[db] Postgres insert failed:", err);
       cachedMode = "local";
     }
   }
-  // local store
+  // local store fallback
   const store = await readLocal();
   const row: LeadRow = {
     id: store.nextId,
@@ -172,18 +224,31 @@ export async function listLeads(opts: ListOpts = {}): Promise<LeadRow[]> {
   let rows: LeadRow[];
   if (mode === "postgres") {
     try {
-      const { sql } = await import("@vercel/postgres");
-      const like = `%${search}%`;
-      // ORDER BY direction can't be a parameter; use explicit queries per case.
-      const result =
-        sort === "oldest"
-          ? search === ""
-            ? await sql`SELECT id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at FROM leads ORDER BY created_at ASC`
-            : await sql`SELECT id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at FROM leads WHERE (name ILIKE ${like} OR email ILIKE ${like} OR company ILIKE ${like}) ORDER BY created_at ASC`
-          : search === ""
-            ? await sql`SELECT id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at FROM leads ORDER BY created_at DESC`
-            : await sql`SELECT id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as created_at FROM leads WHERE (name ILIKE ${like} OR email ILIKE ${like} OR company ILIKE ${like}) ORDER BY created_at DESC`;
-      rows = result.rows as LeadRow[];
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        const dir = sort === "oldest" ? "ASC" : "DESC";
+        if (search) {
+          const like = `%${search}%`;
+          const result = await client.query(
+            `SELECT id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, ${TS_FMT}
+             FROM leads
+             WHERE name ILIKE $1 OR email ILIKE $1 OR company ILIKE $1
+             ORDER BY created_at ${dir}`,
+            [like],
+          );
+          rows = result.rows as LeadRow[];
+        } else {
+          const result = await client.query(
+            `SELECT id, name, email, company, website, message, source_url, form_type, ip_address, user_agent, ${TS_FMT}
+             FROM leads
+             ORDER BY created_at ${dir}`,
+          );
+          rows = result.rows as LeadRow[];
+        }
+      } finally {
+        client.release();
+      }
     } catch (err) {
       console.error("[db] Postgres list failed, falling back to local:", err);
       cachedMode = "local";
@@ -215,9 +280,14 @@ export async function deleteLead(id: number): Promise<boolean> {
   const mode = await detectMode();
   if (mode === "postgres") {
     try {
-      const { sql } = await import("@vercel/postgres");
-      await sql`DELETE FROM leads WHERE id = ${id}`;
-      return true;
+      const p = await getPool();
+      const client = await p.connect();
+      try {
+        await client.query("DELETE FROM leads WHERE id = $1", [id]);
+        return true;
+      } finally {
+        client.release();
+      }
     } catch (err) {
       console.error("[db] Postgres delete failed, falling back to local:", err);
       cachedMode = "local";

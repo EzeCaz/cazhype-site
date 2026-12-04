@@ -100,8 +100,9 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[api/leads] Failed to store lead:", err);
+    const msg = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json(
-      { ok: false, error: "Failed to store lead" },
+      { ok: false, error: "Failed to store lead", detail: msg },
       { status: 500 },
     );
   }
