@@ -11,6 +11,26 @@ const nextConfig = {
           source: "/",
           destination: "/index.html",
         },
+        {
+          source: "/terms-of-use",
+          destination: "/terms-of-use.html",
+        },
+        {
+          source: "/privacy-policy",
+          destination: "/privacy-policy.html",
+        },
+        {
+          source: "/brand-safety-policy",
+          destination: "/brand-safety-policy.html",
+        },
+        {
+          source: "/cookies",
+          destination: "/cookies.html",
+        },
+        {
+          source: "/careers",
+          destination: "/careers.html",
+        },
       ],
       afterFiles: [],
       fallback: [],
