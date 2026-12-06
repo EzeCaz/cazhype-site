@@ -154,14 +154,14 @@ section{position:relative}
 .nav-links{display:flex;align-items:center;gap:6px}
 .nav-links a{font-size:14px;font-weight:500;padding:9px 14px;border-radius:30px;color:var(--ink);transition:background .2s,color .2s}
 .nav-links a:hover{background:rgba(255,1,248,.08);color:var(--magenta)}
-.nav-cta{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:nowrap}
-.nav-cta .btn{padding:11px 20px;font-size:14px;white-space:nowrap}
+.nav-cta{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:nowrap;overflow:hidden}
+.nav-cta .btn{padding:11px 20px;font-size:14px;white-space:nowrap;flex-shrink:0}
 .burger{display:none;width:44px;height:44px;border:1.5px solid var(--line);background:transparent;border-radius:12px;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
 .burger span{width:18px;height:2px;background:var(--ink);transition:.3s}
-.mobile-menu{position:fixed;inset:0;z-index:250;background:var(--ink);transform:translateY(-100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;padding:80px 30px 40px;gap:6px}
-.mobile-menu.open{transform:translateY(0)}
+.mobile-menu{position:fixed;inset:0;z-index:250;background:var(--ink);transform:translateY(-100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;padding:80px 30px 40px;gap:6px;visibility:hidden;pointer-events:none}
+.mobile-menu.open{transform:translateY(0);visibility:visible;pointer-events:auto}
 .mobile-menu a{font-family:'Space Grotesk';font-size:30px;color:#fff;padding:14px 0;border-bottom:1px solid var(--line-2)}
-.mobile-menu .btn{margin-top:24px}
+.mobile-menu .btn{margin-top:24px;width:auto;align-self:flex-start;padding:14px 28px}
 .mobile-close{position:absolute;top:24px;right:24px;width:44px;height:44px;border:1px solid var(--line-2);background:transparent;color:#fff;border-radius:12px;font-size:22px;cursor:pointer}
 
 /* ============================================================
@@ -751,7 +751,8 @@ section{position:relative}
 @media (max-width:1024px){
   .nav-links{display:none}
   .burger{display:flex}
-  .nav-cta .btn-ghost{display:none}
+  .nav-cta .btn-magenta{display:none}
+  .nav-cta .btn-ghost{padding:8px 14px;font-size:12px;white-space:nowrap}
   .hero-inner{min-height:480px}
   .hero h1{font-size:clamp(36px,8vw,64px)}
   .platform-grid{grid-template-columns:1fr 1fr}
@@ -788,11 +789,13 @@ section{position:relative}
   .hero-cta .btn{flex:1;justify-content:center}
   .logo-anim{width:130px;height:36px}
   /* Mobile nav: show only logo + burger, hide SPO Report + Contact buttons */
-  .nav-cta .btn{display:none}
-  .nav-cta .burger{display:flex}
-  .nav-cta{gap:0}
+  .nav-cta .btn-magenta{display:none}
+  .nav-cta .btn-ghost{display:inline-flex;padding:7px 12px;font-size:11px;white-space:nowrap}
+  .nav-cta .burger{display:flex;width:38px;height:38px}
+  .nav-cta{gap:6px}
   .nav-inner{gap:8px}
-  .wrap{padding:0 16px}
+  .wrap{padding:0 14px}
+  .logo-anim{width:110px;height:32px}
   /* Prevent horizontal drag */
   .hero-video-wrap{left:8px;right:8px}
   .marquee-track{animation-duration:20s}
