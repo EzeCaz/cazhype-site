@@ -1,0 +1,215 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BLOG_THEME_CSS } from "@/lib/blog-theme";
+import {
+  getPostBySlug,
+  getPublishedPosts,
+  seedIfEmpty,
+  type BlogPost,
+} from "@/lib/blog-db";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+function formatDate(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function renderBody(body: string): string[] {
+  if (!body) return [];
+  // Split on double newlines (any combination of \n and \r).
+  return body
+    .replace(/\r\n/g, "\n")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+function coverSrc(post: BlogPost): string {
+  if (!post.coverImage) return "";
+  return post.coverImage.startsWith("/")
+    ? post.coverImage
+    : "/" + post.coverImage;
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  let title = "CazHype Blog";
+  let description = "Insights from CazHype";
+  try {
+    await seedIfEmpty();
+    const post = await getPostBySlug(slug);
+    if (post && post.published) {
+      title = `${post.title} · CazHype Blog`;
+      description = post.excerpt || title;
+    }
+  } catch {
+    // ignore — fall back to defaults
+  }
+  return {
+    title,
+    description,
+    robots: { index: true, follow: true },
+  };
+}
+
+export default async function BlogPostPage({ params }: PageProps) {
+  const { slug } = await params;
+  let post: BlogPost | null = null;
+  let allPosts: BlogPost[] = [];
+  try {
+    await seedIfEmpty();
+    post = await getPostBySlug(slug);
+    allPosts = await getPublishedPosts();
+  } catch (err) {
+    console.error("[/blog/[slug]] failed to load:", err);
+  }
+
+  if (!post || !post.published) {
+    notFound();
+  }
+
+  // Build prev/next navigation. We sort published posts by date desc, so
+  // "previous" is the older post and "next" is the newer one.
+  const sorted = allPosts.slice().sort((a, b) => {
+    const ta = new Date(a.date || a.createdAt).getTime();
+    const tb = new Date(b.date || b.createdAt).getTime();
+    return tb - ta;
+  });
+  const idx = sorted.findIndex((p) => p.id === post!.id);
+  const prev = idx > 0 ? sorted[idx - 1] : null; // newer post
+  const next = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null; // older post
+
+  const src = coverSrc(post);
+  const paragraphs = renderBody(post.body);
+
+  return (
+    <div className="blog-root">
+      <style dangerouslySetInnerHTML={{ __html: BLOG_THEME_CSS }} />
+      <header className="blog-header">
+        <div className="blog-wrap blog-header-inner">
+          <a
+            href="/"
+            aria-label="CazHype — back to site"
+            className="blog-logo-mask"
+          >
+            <span className="sr-only">CazHype</span>
+          </a>
+          <Link href="/blog" className="blog-back-link">
+            <span aria-hidden="true">&larr;</span> Back to blog
+          </Link>
+        </div>
+      </header>
+
+      <main>
+        <section className="post-hero">
+          <div className="blog-wrap post-hero-inner">
+            {post.postType && (
+              <span className="blog-eyebrow">{post.postType}</span>
+            )}
+            <h1 className="post-title">
+              <span className="blog-grad-text">{post.title}</span>
+            </h1>
+            <div className="post-meta">
+              {post.author && (
+                <span className="author">{post.author}</span>
+              )}
+              {post.author && post.date && <span className="sep">·</span>}
+              {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
+              {post.dayNumber != null && (
+                <>
+                  <span className="sep">·</span>
+                  <span>Day {post.dayNumber}</span>
+                </>
+              )}
+            </div>
+            {post.tags && post.tags.length > 0 && (
+              <div className="post-tags-row">
+                {post.tags.map((t) => (
+                  <span key={t} className="blog-card-tag">
+                    #{t}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {src && (
+          <div className="post-cover">
+            {post.hasVideo ? (
+              <video
+                src={src}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : (
+              <img src={src} alt={post.title} />
+            )}
+          </div>
+        )}
+
+        <article className="post-body">
+          {paragraphs.length > 0 ? (
+            paragraphs.map((p, i) => <p key={i}>{p}</p>)
+          ) : (
+            <p style={{ color: "rgba(255,255,255,.5)" }}>
+              This post has no content yet.
+            </p>
+          )}
+        </article>
+
+        {post.cta && (
+          <div className="post-cta">
+            <p>{post.cta}</p>
+            <a href="/#contact" rel="noopener">
+              Talk to our team <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        )}
+
+        <nav className="post-nav" aria-label="Post navigation">
+          <Link
+            href={prev ? `/blog/${prev.slug}` : "#"}
+            className={prev ? "" : "empty"}
+            aria-disabled={!prev}
+          >
+            <span className="nav-label">&larr; Newer post</span>
+            <span className="nav-title">
+              {prev ? prev.title : "No newer post"}
+            </span>
+          </Link>
+          <Link
+            href={next ? `/blog/${next.slug}` : "#"}
+            className={next ? "next" : "next empty"}
+            aria-disabled={!next}
+          >
+            <span className="nav-label">Older post &rarr;</span>
+            <span className="nav-title">
+              {next ? next.title : "No older post"}
+            </span>
+          </Link>
+        </nav>
+      </main>
+
+      <footer className="blog-footer">
+        © 2026 CazHype · Casual Hype S.L. · Barcelona, Spain
+      </footer>
+    </div>
+  );
+}

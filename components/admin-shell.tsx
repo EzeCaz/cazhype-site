@@ -7,6 +7,7 @@ import { useState } from "react";
 const NAV = [
   { href: "/admin/leads", label: "Leads" },
   { href: "/admin/files", label: "Files" },
+  { href: "/admin/blog", label: "Blog" },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

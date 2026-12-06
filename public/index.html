@@ -686,6 +686,52 @@ section{position:relative}
 .footer-bottom .legal a{font-size:13px;color:rgba(255,255,255,.5);transition:.2s}
 .footer-bottom .legal a:hover{color:#fff}
 
+/* ============================================================
+   BLOG CAROUSEL — "Latest from our blog"
+============================================================ */
+.blog-section{background:var(--ink);color:#fff;padding:90px 0 100px;position:relative;overflow:hidden}
+.blog-section::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(800px 500px at 50% -10%,rgba(54,119,235,.18),transparent 60%),radial-gradient(600px 500px at 80% 80%,rgba(255,1,248,.10),transparent 60%);
+}
+.blog-section .wrap{position:relative;z-index:2}
+.blog-section .sec-head{margin-bottom:40px}
+.blog-section .eyebrow{color:var(--turquoise)}
+.blog-section .eyebrow::before{background:var(--turquoise)}
+.blog-section h2{font-size:clamp(32px,4.4vw,52px);color:#fff;line-height:1.05;margin-top:18px}
+.blog-section h2 b{background:linear-gradient(100deg,var(--turquoise),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.blog-section .sec-sub{font-size:16px;color:rgba(255,255,255,.6);max-width:560px;margin-top:14px}
+.blog-carousel-wrap{position:relative}
+.blog-carousel{position:relative;overflow:hidden;padding:10px 4px 14px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.blog-carousel-track{display:flex;gap:22px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.blog-carousel-card{
+  flex:none;width:min(360px,80vw);display:flex;flex-direction:column;
+  background:var(--ink-2);border:1px solid rgba(255,255,255,.10);border-radius:22px;overflow:hidden;
+  transition:.35s var(--ease);text-decoration:none;color:inherit;
+}
+.blog-carousel-card:hover{transform:translateY(-6px);border-color:rgba(255,1,248,.35);box-shadow:0 26px 50px -26px rgba(255,1,248,.4)}
+.blog-carousel-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--ink-3)}
+.blog-carousel-cover img,.blog-carousel-cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.blog-carousel-card:hover .blog-carousel-cover img{transform:scale(1.05)}
+.blog-carousel-type{position:absolute;top:14px;left:14px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:5px 10px;border-radius:30px;background:rgba(22,18,26,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
+.blog-carousel-body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.blog-carousel-title{font-family:'Space Grotesk';font-weight:700;font-size:20px;line-height:1.18;color:#fff}
+.blog-carousel-excerpt{font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.55;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.blog-carousel-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.10);font-family:'JetBrains Mono';font-size:11px;color:rgba(255,255,255,.5)}
+.blog-carousel-meta .author{color:var(--blush)}
+.blog-carousel-arrows{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.blog-carousel-arrow{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.25s var(--ease)}
+.blog-carousel-arrow:hover{background:linear-gradient(120deg,var(--blue),var(--magenta));border-color:transparent;transform:translateY(-2px)}
+.blog-carousel-arrow:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.blog-carousel-arrow svg{width:18px;height:18px}
+.blog-carousel-empty{padding:50px 20px;text-align:center;color:rgba(255,255,255,.5);font-size:14px;border:1px dashed rgba(255,255,255,.15);border-radius:18px}
+.blog-carousel-link{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-family:'Space Grotesk';font-weight:600;font-size:14px;color:var(--turquoise);text-decoration:none;transition:.25s}
+.blog-carousel-link:hover{color:#fff;gap:14px}
+@media(max-width:640px){
+  .blog-carousel-card{width:85vw}
+  .blog-section{padding:60px 0 70px}
+}
+
 /* ---- Reveal ---- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -1344,6 +1390,33 @@ section{position:relative}
   </div>
 </section>
 
+<!-- ============ BLOG CAROUSEL ============ -->
+<section class="blog-section" id="blog-carousel-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Latest from our blog</span>
+      <h2>Insights from the <b>programmatic gaming</b> frontier.</h2>
+      <p class="sec-sub">AI-driven supply-path intelligence, first-party data strategy, and case studies from brands winning in casual games.</p>
+    </div>
+    <div class="blog-carousel-wrap reveal d1">
+      <div class="blog-carousel" id="blogCarousel">
+        <div class="blog-carousel-track" id="blogCarouselTrack">
+          <div class="blog-carousel-empty">Loading posts…</div>
+        </div>
+      </div>
+      <div class="blog-carousel-arrows">
+        <button class="blog-carousel-arrow" id="blogCarouselPrev" aria-label="Previous posts" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="blog-carousel-arrow" id="blogCarouselNext" aria-label="Next posts" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <a class="blog-carousel-link" href="/blog">View all posts <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
   <div class="wrap">
@@ -1369,6 +1442,7 @@ section{position:relative}
         <h5>Company</h5>
         <a href="#team">Team</a>
         <a href="spo-report.html">2026 SPO Report</a>
+        <a href="/blog">Blog</a>
         <a href="#contact">Contact</a>
         <a href="/careers">Careers</a>
       </div>
@@ -1776,6 +1850,203 @@ section{position:relative}
           alert('Sorry, something went wrong. Please email us at partners@cazhype.com.');
         });
     });
+  })();
+
+  /* ============================================================
+     BLOG CAROUSEL — fetch published posts from /api/blog,
+     render horizontal auto-advancing carousel with prev/next arrows.
+  ============================================================ */
+  (function(){
+    var track=document.getElementById('blogCarouselTrack');
+    var prevBtn=document.getElementById('blogCarouselPrev');
+    var nextBtn=document.getElementById('blogCarouselNext');
+    var section=document.getElementById('blog-carousel-section');
+    if(!track||!prevBtn||!nextBtn)return;
+
+    var posts=[];
+    var index=0;        // index of the leftmost visible card
+    var visibleCount=1; // how many cards fit in the viewport
+    var autoTimer=null;
+    var AUTO_MS=4000;
+
+    function escapeHtml(s){
+      return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    function formatDate(iso){
+      if(!iso)return'';
+      var d=new Date(iso);
+      if(isNaN(d.getTime()))return iso;
+      return d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'2-digit'});
+    }
+
+    function coverSrc(post){
+      if(!post.coverImage)return'';
+      return post.coverImage.charAt(0)==='/'?post.coverImage:'/'+post.coverImage;
+    }
+
+    function cardHtml(post){
+      var src=coverSrc(post);
+      var coverInner='';
+      if(src){
+        if(post.hasVideo){
+          coverInner='<video src="'+escapeHtml(src)+'" muted playsinline preload="metadata"></video>';
+        }else{
+          coverInner='<img src="'+escapeHtml(src)+'" alt="'+escapeHtml(post.title)+'" loading="lazy">';
+        }
+      }else{
+        coverInner='<div style="width:100%;height:100%;background:linear-gradient(135deg,rgba(54,119,235,.4),rgba(255,1,248,.3))"></div>';
+      }
+      var typeBadge=post.postType?'<span class="blog-carousel-type">'+escapeHtml(post.postType)+'</span>':'';
+      var excerpt=post.excerpt?'<div class="blog-carousel-excerpt">'+escapeHtml(post.excerpt)+'</div>':'';
+      var tagsHtml='';
+      if(post.tags&&post.tags.length){
+        tagsHtml='<div class="blog-card-tags" style="display:flex;flex-wrap:wrap;gap:6px">'+
+          post.tags.slice(0,3).map(function(t){return'<span class="blog-card-tag">#'+escapeHtml(t)+'</span>';}).join('')+
+          '</div>';
+      }
+      return ''
+        +'<a class="blog-carousel-card" href="/blog/'+encodeURIComponent(post.slug)+'">'
+        +'<div class="blog-carousel-cover">'+coverInner+typeBadge+'</div>'
+        +'<div class="blog-carousel-body">'
+        +'<div class="blog-carousel-title">'+escapeHtml(post.title)+'</div>'
+        +excerpt
+        +tagsHtml
+        +'<div class="blog-carousel-meta">'
+        +'<span class="author">'+escapeHtml(post.author||'Cazhype')+'</span>'
+        +'<span>'+escapeHtml(formatDate(post.date))+'</span>'
+        +'</div>'
+        +'</div>'
+        +'</a>';
+    }
+
+    function computeVisibleCount(){
+      var containerW=track.parentElement.clientWidth;
+      // card width + gap (22px). Card is min(360px,80vw) — but
+      // when rendered the actual width is whatever flexbox computes.
+      // Use the first card's width if available; otherwise estimate.
+      var first=track.querySelector('.blog-carousel-card');
+      var cardW=first?first.getBoundingClientRect().width:360;
+      var gap=22;
+      var n=Math.max(1,Math.floor((containerW+gap)/(cardW+gap)));
+      return n;
+    }
+
+    function maxIndex(){
+      if(posts.length===0)return 0;
+      return Math.max(0,posts.length-visibleCount);
+    }
+
+    function render(){
+      track.innerHTML=posts.length===0
+        ?'<div class="blog-carousel-empty">No posts yet — check back soon.</div>'
+        :posts.map(cardHtml).join('');
+      visibleCount=computeVisibleCount();
+      updateArrows();
+      applyTransform();
+    }
+
+    function applyTransform(){
+      if(posts.length===0)return;
+      var first=track.querySelector('.blog-carousel-card');
+      if(!first)return;
+      var cardW=first.getBoundingClientRect().width;
+      var gap=22;
+      var offset=index*(cardW+gap);
+      track.style.transform='translateX('+(-offset)+'px)';
+    }
+
+    function updateArrows(){
+      var max=maxIndex();
+      prevBtn.disabled=index<=0||posts.length===0;
+      nextBtn.disabled=index>=max||posts.length===0;
+    }
+
+    function go(n){
+      var max=maxIndex();
+      index=Math.max(0,Math.min(max,n));
+      applyTransform();
+      updateArrows();
+    }
+
+    function next(){
+      var max=maxIndex();
+      if(index>=max){index=0;}else{index++;}
+      applyTransform();
+      updateArrows();
+    }
+
+    function prev(){
+      if(index<=0){index=maxIndex();}else{index--;}
+      applyTransform();
+      updateArrows();
+    }
+
+    function startAuto(){
+      stopAuto();
+      autoTimer=setInterval(function(){
+        // Only auto-advance while the carousel is in view
+        if(document.hidden)return;
+        var rect=section.getBoundingClientRect();
+        if(rect.top<window.innerHeight&&rect.bottom>0){
+          next();
+        }
+      },AUTO_MS);
+    }
+
+    function stopAuto(){
+      if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+    }
+
+    nextBtn.addEventListener('click',function(){next();startAuto();});
+    prevBtn.addEventListener('click',function(){prev();startAuto();});
+
+    // Pause autoplay on hover
+    section.addEventListener('mouseenter',stopAuto);
+    section.addEventListener('mouseleave',startAuto);
+
+    // Recompute layout on resize
+    var rt;
+    window.addEventListener('resize',function(){
+      clearTimeout(rt);
+      rt=setTimeout(function(){
+        visibleCount=computeVisibleCount();
+        go(index);
+      },150);
+    });
+
+    // Swipe support (touch)
+    var startX=0,touchActive=false;
+    track.parentElement.addEventListener('touchstart',function(e){
+      if(!e.touches||!e.touches[0])return;
+      startX=e.touches[0].clientX;
+      touchActive=true;
+      stopAuto();
+    },{passive:true});
+    track.parentElement.addEventListener('touchend',function(e){
+      if(!touchActive)return;
+      touchActive=false;
+      var dx=(e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientX:startX)-startX;
+      if(Math.abs(dx)>40){
+        if(dx<0)next();else prev();
+      }
+      startAuto();
+    },{passive:true});
+
+    // Fetch posts
+    fetch('/api/blog',{headers:{'Accept':'application/json'},cache:'no-store'})
+      .then(function(r){return r.ok?r.json():Promise.reject(r);})
+      .then(function(data){
+        posts=(data&&Array.isArray(data.posts))?data.posts:[];
+        render();
+        startAuto();
+      })
+      .catch(function(err){
+        console.warn('[blog-carousel] failed to load posts:',err);
+        track.innerHTML='<div class="blog-carousel-empty">Could not load posts right now. Visit <a href="/blog" style="color:var(--turquoise);text-decoration:underline">/blog</a> to see them all.</div>';
+      });
   })();
 
 })();
