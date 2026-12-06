@@ -301,12 +301,28 @@ async function loadSeedData(): Promise<BlogPost[]> {
 export async function seedIfEmpty(): Promise<void> {
   await ensureSchema();
   const existing = await getAllPosts();
-  if (existing.length > 0) return;
   const seeds = await loadSeedData();
-  for (const post of seeds) {
-    await createPost(post);
+  
+  // If no posts exist, seed all
+  if (existing.length === 0) {
+    for (const post of seeds) {
+      await createPost(post);
+    }
+    console.log(`[blog-db] Seeded ${seeds.length} blog posts`);
+    return;
   }
-  console.log(`[blog-db] Seeded ${seeds.length} blog posts`);
+  
+  // Check if any seed post is missing or has different body (needs update)
+  for (const seed of seeds) {
+    const existingPost = existing.find((p) => p.slug === seed.slug);
+    if (!existingPost) {
+      await createPost(seed);
+      console.log(`[blog-db] Added missing post: ${seed.slug}`);
+    } else if (existingPost.body !== seed.body) {
+      await updatePost(existingPost.id, seed);
+      console.log(`[blog-db] Updated post content: ${seed.slug}`);
+    }
+  }
 }
 
 // ---------- public API ----------
