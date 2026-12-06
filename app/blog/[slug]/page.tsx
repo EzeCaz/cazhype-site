@@ -26,14 +26,21 @@ function formatDate(iso: string): string {
   });
 }
 
-function renderBody(body: string): string[] {
+function renderBody(body: string): { type: "text" | "html"; content: string }[] {
   if (!body) return [];
   // Split on double newlines (any combination of \n and \r).
-  return body
+  const blocks = body
     .replace(/\r\n/g, "\n")
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
+  // Detect HTML blocks (tables, etc.) vs plain text
+  return blocks.map((block) => {
+    if (block.startsWith("<table") || block.startsWith("<div") || block.startsWith("<ul") || block.startsWith("<ol")) {
+      return { type: "html" as const, content: block };
+    }
+    return { type: "text" as const, content: block };
+  });
 }
 
 function coverSrc(post: BlogPost): string {
@@ -166,7 +173,13 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         <article className="post-body">
           {paragraphs.length > 0 ? (
-            paragraphs.map((p, i) => <p key={i}>{p}</p>)
+            paragraphs.map((block, i) =>
+              block.type === "html" ? (
+                <div key={i} dangerouslySetInnerHTML={{ __html: block.content }} />
+              ) : (
+                <p key={i} style={{ whiteSpace: "pre-wrap" }}>{block.content}</p>
+              )
+            )
           ) : (
             <p style={{ color: "rgba(255,255,255,.5)" }}>
               This post has no content yet.
