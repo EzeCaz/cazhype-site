@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
+<title>Careers — CazHype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16121A;
+  --ink-2:#1E1822;
+  --ink-3:#241D2C;
+  --turquoise:#4FF0F3;
+  --magenta:#FF01F8;
+  --blue:#3677EB;
+  --blush:#F8C3D0;
+  --lavender:#E2B4F2;
+  --muted:rgba(255,255,255,.62);
+  --muted-2:rgba(255,255,255,.45);
+  --line:rgba(255,255,255,.12);
+  --line-2:rgba(255,255,255,.08);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --grad:linear-gradient(120deg,#3677EB 0%,#4FF0F3 48%,#FF01F8 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--turquoise);text-decoration:none;transition:color .2s var(--ease),opacity .2s var(--ease)}
+a:hover{opacity:.85}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:#fff}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:-.01em}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 10% -10%, rgba(54,119,235,.28), transparent 60%),radial-gradient(800px 600px at 110% 5%, rgba(255,1,248,.22), transparent 60%),radial-gradient(700px 700px at 50% 110%, rgba(79,240,243,.14), transparent 60%)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(22,18,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;text-decoration:none;cursor:pointer}
+.logo-anim{display:block;width:168px;height:46px;background:linear-gradient(135deg,#3677EB 0%,#4FF0F3 28%,#FF01F8 56%,#3677EB 100%);background-size:300% 300%;-webkit-mask:url('assets/cazhype-logo.png') no-repeat center / contain;mask:url('assets/cazhype-logo.png') no-repeat center / contain;animation:logoFlow 8s linear infinite}
+@keyframes logoFlow{0%{background-position:0% 0%}100%{background-position:300% 300%}}
+.logo:hover .logo-anim{filter:drop-shadow(0 6px 22px rgba(255,1,248,.45));transform:scale(1.03);transition:.3s var(--ease)}
+@supports not ((-webkit-mask:url()) or (mask:url())) {.logo-anim{background:none;width:auto;height:auto}.logo-anim::after{content:'CazHype';font-family:'Space Grotesk';font-weight:700;font-size:22px;background:linear-gradient(100deg,var(--blue),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:#fff;opacity:.85;padding:10px 18px;border:1px solid var(--line);border-radius:60px;transition:.25s var(--ease);white-space:nowrap}
+.back-link:hover{opacity:1;border-color:var(--turquoise);color:var(--turquoise);transform:translateX(-3px)}
+
+/* Hero */
+.hero{max-width:1100px;margin:0 auto;padding:90px 24px 60px;text-align:center;position:relative}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--turquoise);font-weight:700;display:inline-flex;align-items:center;gap:8px;margin-bottom:22px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--turquoise);display:inline-block}
+.hero h1{font-size:clamp(40px,7vw,76px);margin-bottom:8px;font-weight:700}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tagline{font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,3vw,30px);font-weight:500;color:rgba(255,255,255,.86);margin-top:8px;line-height:1.3}
+.hero .sub{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:16px}
+.hero .cta-row{margin-top:34px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;padding:15px 26px;border-radius:60px;cursor:pointer;border:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s;white-space:nowrap}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-magenta{background:var(--magenta);color:#fff;box-shadow:0 14px 34px -12px rgba(255,1,248,.6)}
+.btn-magenta:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(255,1,248,.85)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:#fff;color:var(--ink);transform:translateY(-3px)}
+
+/* Stats row */
+.stats{max-width:1100px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.stat{padding:24px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;text-align:center}
+.stat .num{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* Section */
+.section{max-width:1100px;margin:0 auto;padding:60px 24px}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head .eyebrow{margin-bottom:14px}
+.section-head h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:12px}
+.section-head h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head p{max-width:640px;margin:0 auto;color:var(--muted)}
+
+/* Why cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{position:relative;padding:28px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(255,1,248,.06));opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgba(79,240,243,.4)}
+.card:hover::before{opacity:1}
+.card .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(54,119,235,.18),rgba(255,1,248,.18));border:1px solid var(--line)}
+.card .icon svg{width:24px;height:24px;color:var(--turquoise)}
+.card h3{font-size:19px;margin-bottom:10px;color:#fff}
+.card p{color:var(--muted);font-size:14.5px;margin:0}
+.card .accent{height:3px;width:36px;background:var(--grad);border-radius:3px;margin-bottom:18px}
+
+/* Open positions block */
+.open-positions{max-width:1100px;margin:0 auto;padding:60px 24px}
+.op-box{position:relative;padding:60px 40px;text-align:center;background:linear-gradient(135deg,rgba(54,119,235,.10),rgba(255,1,248,.10));border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.op-box::before{content:"";position:absolute;inset:-2px;background:var(--grad);opacity:.18;z-index:0;border-radius:28px;pointer-events:none}
+.op-box > *{position:relative;z-index:1}
+.op-box h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px}
+.op-box h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.op-box p{max-width:580px;margin:0 auto 26px;color:rgba(255,255,255,.82)}
+.op-box .btn{font-size:16px;padding:17px 32px}
+
+/* CTA final */
+.cta-final{max-width:1100px;margin:0 auto;padding:30px 24px 80px;text-align:center}
+.cta-final .pulse{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--turquoise);margin-bottom:14px;display:inline-flex;align-items:center;gap:8px}
+.cta-final .pulse::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--turquoise);box-shadow:0 0 10px var(--turquoise);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.cta-final h3{font-size:clamp(24px,3.5vw,32px);margin-bottom:14px}
+.cta-final p{color:var(--muted);max-width:520px;margin:0 auto 22px}
+.cta-final .email{font-family:'JetBrains Mono',monospace;color:var(--turquoise);font-size:15px}
+
+/* Footer */
+.footer{margin-top:auto;background:var(--ink-2);border-top:1px solid var(--line);padding:40px 0 28px}
+.footer-inner{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.footer p{font-size:13px;color:var(--muted-2);margin:0}
+.footer .legal-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer .legal-links a{font-size:13px;color:var(--muted-2)}
+.footer .legal-links a:hover{color:#fff}
+
+@media (max-width:640px){
+  .hero{padding:60px 18px 40px}
+  .section{padding:40px 18px}
+  .open-positions{padding:40px 18px}
+  .op-box{padding:40px 24px}
+  .nav-inner{padding:14px 18px}
+  .logo-anim{width:140px;height:38px}
+  .stats{padding:0 18px 40px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="CazHype home"><span class="logo-anim" role="img" aria-label="CazHype"></span></a>
+    <a href="/" class="back-link" aria-label="Back to site"><span>&larr;</span> <span>Back to site</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="eyebrow">Careers at CazHype</span>
+  <h1><span class="grad">We are CazHype</span></h1>
+  <p class="tagline">We don't follow the gaming landscape.<br>We build it.</p>
+  <p class="sub">CazHype is a media company specializing in casual games, helping brands and agencies advertise smarter at scale using deep-learning AI. We are based in Barcelona, Spain — and we're building the future of gaming advertising from the heart of the EU.</p>
+  <div class="cta-row">
+    <a href="mailto:partners@cazhype.com" class="btn btn-magenta">Send us your CV <span class="arr">&rarr;</span></a>
+    <a href="#why" class="btn btn-ghost">Why work with us</a>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats" aria-label="CazHype in numbers">
+  <div class="stat"><div class="num">225M+</div><div class="label">Gamers reached / month</div></div>
+  <div class="stat"><div class="num">Barcelona</div><div class="label">HQ — Spain, EU</div></div>
+  <div class="stat"><div class="num">AI-native</div><div class="label">Deep learning platform</div></div>
+  <div class="stat"><div class="num">Global</div><div class="label">Brands &amp; agency partners</div></div>
+</section>
+
+<!-- A CAREER AT CAZHYPE -->
+<section class="section" id="career">
+  <div class="section-head">
+    <span class="eyebrow">Join us</span>
+    <h2>A Career at <span class="grad">CazHype</span></h2>
+    <p>Explore career opportunities with a team that's transforming gaming advertising. Become part of a company building AI-native, brand-safe media for the world's biggest casual games — and help shape how brands reach the next billion players.</p>
+  </div>
+</section>
+
+<!-- WHY WORK AT CAZHYPE -->
+<section class="section" id="why" style="padding-top:20px">
+  <div class="section-head">
+    <span class="eyebrow">Culture</span>
+    <h2>Why Work at <span class="grad">CazHype?</span></h2>
+    <p>Five things make CazHype a place where talented people can do their best work.</p>
+  </div>
+  <div class="cards">
+
+    <article class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="accent"></div>
+      <h3>Reshaping Gaming Advertising</h3>
+      <p>Work on an AI-native platform powered by deep learning and real-time bidding. Every day, you'll help build the technology that lets brands reach 225M+ gamers across casual and hyper-casual titles.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M14 21c0-2.5 2-4 5-4s3 1.5 3 4"/></svg></div>
+      <div class="accent"></div>
+      <h3>Diversity with Purpose</h3>
+      <p>We're building an inclusive workplace where different backgrounds, perspectives, and voices shape what we ship. Better teams build better products — and a more representative gaming ecosystem.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 010 20"/><path d="M12 2a15 15 0 000 20"/></svg></div>
+      <div class="accent"></div>
+      <h3>A Global Team</h3>
+      <p>Headquartered in Barcelona with global reach, our team serves brands and agencies across continents. You'll collaborate with publishers, partners, and clients around the world — and reach 225M gamers every month.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+      <div class="accent"></div>
+      <h3>Work-Life Balance</h3>
+      <p>We trust our team to do great work — and to live full lives. Flexible schedules, remote-friendly policies, and a culture that respects boundaries keep our people sharp, creative, and energized.</p>
+    </article>
+
+    <article class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h7v7"/></svg></div>
+      <div class="accent"></div>
+      <h3>Internal Mobility &amp; Career Growth</h3>
+      <p>We invest in our people with a learning platform, structured mentorship, and real opportunities to move across teams and roles. Your career at CazHype can grow as fast as the company does.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- OPEN POSITIONS -->
+<section class="open-positions" id="positions">
+  <div class="op-box">
+    <span class="eyebrow">Open positions</span>
+    <h2>We're always looking for <span class="grad">talented people.</span></h2>
+    <p>We don't always have a specific role posted — but if you're passionate about gaming, adtech, AI, or building great products for brands and publishers, we'd love to hear from you. Send your CV and a short note about what you'd love to work on.</p>
+    <a href="mailto:partners@cazhype.com" class="btn btn-magenta">Send us your CV <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final">
+  <div class="pulse">Now hiring</div>
+  <h3>Ready to build the future of gaming advertising?</h3>
+  <p>Drop us a line. Tell us what excites you about CazHype and how you'd like to contribute.</p>
+  <a href="mailto:partners@cazhype.com" class="email">partners@cazhype.com</a>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 CazHype &middot; Casual Hype S.L. &middot; Barcelona, Spain</p>
+    <div class="legal-links">
+      <a href="/terms-of-use">Terms</a>
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/brand-safety-policy">Brand safety</a>
+      <a href="/cookies">Cookies</a>
+      <a href="/careers">Careers</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
