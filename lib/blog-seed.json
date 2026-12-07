@@ -16,7 +16,8 @@
     "dayNumber": 1,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day01-ai-revolutionizing-media-buying.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5su610005ig047y624r3g",
@@ -35,7 +36,8 @@
     "dayNumber": 2,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day02-unlock-first-party-data-value.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5suhj0007ig04cserddji",
@@ -54,7 +56,8 @@
     "dayNumber": 3,
     "postType": "CAROUSEL",
     "coverImage": "assets/blog/cazhype-day03-the-future-of-gaming-ads.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5sup00009ig04808tgl3s",
@@ -73,7 +76,8 @@
     "dayNumber": 4,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day04-transparency-in-programmatic.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5sux7000big04moho7ozn",
@@ -92,7 +96,8 @@
     "dayNumber": 5,
     "postType": "VIDEO",
     "coverImage": "assets/blog/cazhype-day05-ai-driven-roi-optimization.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5swe3000fig047ixiv5x6",
@@ -111,7 +116,8 @@
     "dayNumber": 7,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day07-the-data-advantage.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5swuj000jig047jp6grnb",
@@ -130,7 +136,8 @@
     "dayNumber": 9,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day09-the-hidden-cost-of-indirect-paths.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5sx15000lig04rg305tuq",
@@ -149,7 +156,8 @@
     "dayNumber": 10,
     "postType": "DOCUMENT",
     "coverImage": "assets/blog/cazhype-day10-ai-performance-report.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5udmk000nig04sae13c16",
@@ -170,7 +178,8 @@
     "dayNumber": 11,
     "postType": "CAROUSEL",
     "coverImage": "assets/blog/cazhype-day11-future-of-gaming-ads.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5udq1000pig04almsvaxx",
@@ -191,7 +200,8 @@
     "dayNumber": 12,
     "postType": "VIDEO",
     "coverImage": "assets/blog/cazhype-day12-ai-in-action.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5ue1f000rig046ow5709a",
@@ -212,7 +222,8 @@
     "dayNumber": 13,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day13-roi-transformation.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5ue6x000tig04hnoedvq2",
@@ -233,7 +244,8 @@
     "dayNumber": 14,
     "postType": "IMAGE",
     "coverImage": "assets/blog/cazhype-day14-industry-expertise.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5ueek000vig04ptp839ch",
@@ -254,7 +266,8 @@
     "dayNumber": 15,
     "postType": "DOCUMENT",
     "coverImage": "assets/blog/cazhype-day15-innovation-culture.jpg",
-    "hasVideo": false
+    "hasVideo": false,
+    "published": true
   },
   {
     "id": "cmuk5ug1q0011ig04f46tzmja",
@@ -275,6 +288,7 @@
     "dayNumber": 18,
     "postType": "VIDEO",
     "coverImage": "assets/blog/cazhype-day18-global-expansion.mp4",
-    "hasVideo": true
+    "hasVideo": true,
+    "published": true
   }
 ]
