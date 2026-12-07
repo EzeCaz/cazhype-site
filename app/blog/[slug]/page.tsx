@@ -8,9 +8,9 @@ import {
   type BlogPost,
 } from "@/lib/blog-db";
 
-export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export const revalidate = 0;
+// Use ISR: pages are statically generated at build time and revalidated periodically
+export const revalidate = 300; // Revalidate every 5 minutes
 
 // Pre-generate all blog post pages at build time from seed data
 import seedData from "@/lib/blog-seed.json";
@@ -82,27 +82,25 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  let post: BlogPost | null = null;
+  // Try seed data FIRST (always available, no DB dependency)
+  const seedPosts = (await import("@/lib/blog-seed.json")).default as BlogPost[];
+  let post = seedPosts.find((p) => p.slug === slug) || null;
+
+  // Then try to get the DB version (might have admin edits)
   try {
     await seedIfEmpty();
-    post = await getPostBySlug(slug);
+    const dbPost = await getPostBySlug(slug);
+    if (dbPost) post = dbPost; // DB version takes priority (has admin edits)
   } catch (e) {
-    console.error("[blog/slug] Error fetching post:", e);
-  }
-  // Final fallback: try seed data directly
-  if (!post) {
-    const seedPosts = (await import("@/lib/blog-seed.json")).default as BlogPost[];
-    post = seedPosts.find((p) => p.slug === slug) || null;
+    console.error("[blog/slug] DB error, using seed data:", e);
   }
 
-  let allPosts: BlogPost[] = [];
+  let allPosts: BlogPost[] = seedPosts;
   try {
-    allPosts = await getPublishedPosts();
+    const dbPosts = await getPublishedPosts();
+    if (dbPosts.length > 0) allPosts = dbPosts;
   } catch (err) {
-    console.error("[/blog/[slug]] failed to load all posts:", err);
-    // Fallback: use seed data
-    const seedPosts = (await import("@/lib/blog-seed.json")).default as BlogPost[];
-    allPosts = seedPosts;
+    console.error("[/blog/[slug]] failed to load all posts, using seed:", err);
   }
 
   if (!post || !post.published) {

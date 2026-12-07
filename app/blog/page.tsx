@@ -2,9 +2,8 @@ import Link from "next/link";
 import { BLOG_THEME_CSS } from "@/lib/blog-theme";
 import { getPublishedPosts, seedIfEmpty, type BlogPost } from "@/lib/blog-db";
 
-export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export const revalidate = 0;
+export const revalidate = 300;
 
 function formatDate(iso: string): string {
   if (!iso) return "";
