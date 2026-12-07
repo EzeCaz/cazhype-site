@@ -275,7 +275,7 @@ section{position:relative}
 .chip:nth-child(3) i{background:var(--magenta)}
 
 /* Hero visual: live ad-stack mock */
-.hero-visual{position:relative;height:520px}
+.hero-visual{position:relative;min-height:400px}
 .ad-stack{position:absolute;inset:0}
 .ad-card{
   position:absolute;border-radius:24px;background:#fff;padding:18px;
@@ -373,10 +373,15 @@ section{position:relative}
 .formats .wrap{position:relative;z-index:2}
 .formats .sec-head h2{color:#fff}
 .formats .sec-head p{color:rgba(255,255,255,.65)}
-.fmt-shell{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:stretch;background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:28px;padding:24px;backdrop-filter:blur(8px)}
-.fmt-tabs{display:flex;flex-direction:column;gap:8px;height:100%}
-.fmt-tabs-spacer{flex:1}
-.fmt-mini{margin-top:10px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:14px;padding:16px}
+.fmt-shell{display:flex;flex-direction:column;gap:20px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:28px;padding:24px;backdrop-filter:blur(8px)}
+.fmt-layout{display:grid;grid-template-columns:30% 1fr;gap:30px;align-items:start}
+.fmt-left{display:flex;flex-direction:column;gap:16px}
+.fmt-right{display:flex;flex-direction:column;gap:16px;align-items:center}
+.fmt-right .fmt-spec{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.fmt-right .fmt-spec .spec{text-align:center}
+.fmt-tabs{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;justify-content:center}
+.fmt-tabs-spacer{display:none}
+.fmt-mini{background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:14px;padding:16px;display:flex;align-items:center;gap:16px;justify-content:center}
 .fmt-mini .ml{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .fmt-mini .ml::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue);animation:pulse 1.6s infinite}
 .fmt-mini .mv{font-family:'Space Grotesk';font-weight:700;font-size:22px;color:#fff;line-height:1.1}
@@ -393,13 +398,13 @@ section{position:relative}
 .fmt-tab.active{background:linear-gradient(135deg,var(--magenta),var(--blue));color:#fff;border-color:transparent;box-shadow:0 14px 30px -12px rgba(255,1,248,.7)}
 .fmt-tab.active .tic{background:rgba(255,255,255,.2);color:#fff}
 .fmt-tab.active .tnum{opacity:.8}
-.fmt-stage{background:rgba(0,0,0,.25);border-radius:20px;padding:36px;min-height:420px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.fmt-stage{background:rgba(0,0,0,.25);border-radius:20px;padding:36px;position:relative;display:flex;flex-direction:column}
 .fmt-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
 .fmt-meta{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;margin-bottom:24px}
 .fmt-meta h3{font-size:30px;color:#fff;margin-bottom:8px}
 .fmt-meta p{color:rgba(255,255,255,.7);max-width:480px;font-size:14.5px}
 .fmt-pill{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;color:var(--blue);background:rgba(54,119,235,.12);border:1px solid rgba(54,119,235,.3);padding:6px 12px;border-radius:30px;text-transform:uppercase}
-.fmt-demo{flex:1;position:relative;z-index:2;display:grid;place-items:center;padding:20px 0}
+.fmt-demo{flex:1;position:relative;z-index:2;display:grid;place-items:center;padding:20px 0;min-height:0}
 .fmt-panel{display:none;width:100%}
 .fmt-panel.active{display:block;animation:fadeUp .5s var(--ease)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -484,17 +489,17 @@ section{position:relative}
 .ctv-info li{font-size:13px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px}
 .ctv-info li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--turquoise)}
 
-.fmt-cta{position:relative;z-index:2;margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.fmt-cta .fmt-spec{display:flex;gap:24px;flex-wrap:wrap}
-.fmt-cta .spec{font-size:12px;color:rgba(255,255,255,.6)}
-.fmt-cta .spec b{display:block;color:#fff;font-family:'Space Grotesk';font-size:15px;margin-bottom:2px}
+.fmt-spec{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}
+.spec{font-size:12px;color:rgba(255,255,255,.6);text-align:center}
+.spec b{display:block;color:#fff;font-family:'Space Grotesk';font-size:15px;margin-bottom:2px}
+.fmt-cta-btn{margin-top:16px;display:flex;justify-content:center}
 
 /* ============================================================
    AI TECHNOLOGY
 ============================================================ */
 .tech{position:relative;overflow:hidden;padding-bottom:33px}
 .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.tech-vis{position:relative;height:480px;background:linear-gradient(135deg,var(--ink),var(--ink-2));border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.tech-vis{position:relative;min-height:400px;background:linear-gradient(135deg,var(--ink),var(--ink-2));border-radius:28px;overflow:hidden;border:1px solid var(--line)}
 #tech-canvas{position:absolute;inset:0;width:100%;height:100%}
 .tech-vis .hud{position:absolute;left:20px;top:20px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;z-index:2}
 .tech-vis .hud .row{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:rgba(255,255,255,.7)}
@@ -514,7 +519,7 @@ section{position:relative}
 ============================================================ */
 .safety{background:linear-gradient(180deg,#fff,var(--cream));padding-top:33px}
 .safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.shield-wrap{position:relative;height:460px;display:grid;place-items:center}
+.shield-wrap{position:relative;min-height:400px;display:grid;place-items:center}
 .shield{position:relative;width:280px;height:340px}
 .shield svg{width:100%;height:100%;filter:drop-shadow(0 30px 50px rgba(255,1,248,.35))}
 .shield-ring{position:absolute;inset:-30px;border:2px dashed rgba(255,1,248,.3);border-radius:50%;animation:spin 30s linear infinite}
@@ -554,7 +559,7 @@ section{position:relative}
 .ctv-why .w p{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.5}
 
 .ctv-shell{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:stretch;background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:24px;padding:24px}
-.ctv-tv{background:#0a0a0f;border:1px solid var(--line-2);border-radius:18px;padding:22px;position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column}
+.ctv-tv{background:#0a0a0f;border:1px solid var(--line-2);border-radius:18px;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .ctv-tv .tv-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .ctv-tv .tv-label .live{color:var(--turquoise);display:flex;align-items:center;gap:6px}
 .ctv-tv .tv-label .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--turquoise);box-shadow:0 0 8px var(--turquoise);animation:pulse 1.6s infinite}
@@ -801,8 +806,10 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
   .hero-cta .btn{flex:1;justify-content:center}
   .logo-anim{width:130px;height:36px}
   /* Mobile: format tabs horizontal + reordered sections */
-  .fmt-shell{display:flex!important;flex-direction:column!important;padding:16px}
-  .fmt-tabs{flex-direction:row!important;overflow-x:auto;gap:8px!important;margin-bottom:16px}
+  .fmt-shell{padding:16px}
+  .fmt-layout{grid-template-columns:1fr!important;gap:20px}
+  .fmt-tabs{flex-wrap:wrap;justify-content:center}
+  .fmt-mini{flex-direction:row;flex-wrap:wrap}
   .fmt-tabs .fmt-tab{flex-shrink:0;padding:10px 12px;font-size:13px;gap:6px}
   .fmt-tabs .fmt-tab .tnum{display:none}
   .fmt-tabs .fmt-tab .tic{width:28px;height:28px}
@@ -983,6 +990,11 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
       <p>Switch between live mock ad units to see how each format performs inside hyper-casual games. Every format is brand-safe, AI-optimized, and measurable.</p>
     </div>
     <div class="fmt-shell reveal d1">
+      <div class="fmt-mini">
+        <div class="ml">Live benchmark</div>
+        <div class="mv" id="miniVal">97<span class="u">%</span></div>
+        <div class="md" id="miniDesc">Viewability, CTV homescreen masthead</div>
+      </div>
       <div class="fmt-tabs">
         <button class="fmt-tab active" data-fmt="ctv" data-magnetic>
           <span class="tic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
@@ -996,63 +1008,63 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
           <span class="tic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span>
           <span class="tnum">03</span> Display
         </button>
-        <div class="fmt-tabs-spacer"></div>
-        <div class="fmt-mini">
-          <div class="ml">Live benchmark</div>
-          <div class="mv" id="miniVal">97<span class="u">%</span></div>
-          <div class="md" id="miniDesc">Viewability, CTV homescreen masthead</div>
-        </div>
       </div>
-      <div class="fmt-stage">
-        <div class="fmt-meta">
-          <div>
-            <span class="fmt-pill" id="fmtPill">Homescreen · 16:9</span>
-            <h3 id="fmtTitle" style="margin-top:12px">CTV ads</h3>
-            <p id="fmtDesc">Masthead placements across 7 TV operating systems — LG webOS, Samsung Tizen, Google TV, VIDAA, TiVo, WHALE TV & Titan. One master creative, 17 placements, 100% viewable by design.</p>
+      <div class="fmt-layout">
+        <div class="fmt-left">
+          <span class="fmt-pill" id="fmtPill">Homescreen · 16:9</span>
+          <h3 id="fmtTitle" style="margin-top:4px">CTV ads</h3>
+          <p id="fmtDesc">Masthead placements across 7 TV operating systems — LG webOS, Samsung Tizen, Google TV, VIDAA, TiVo, WHALE TV & Titan. One master creative, 17 placements, 100% viewable by design.</p>
+          <div class="ctv-info" id="fmtInfo">
+            <h4>Own the first screen</h4>
+            <ul>
+              <li>17 placements across 7 TV operating systems</li>
+              <li>One 16:9 master creative feeds every platform</li>
+              <li>Zero-scroll, 100% viewable masthead real estate</li>
+              <li>Premium TV OS only — fully brand-safe context</li>
+            </ul>
           </div>
         </div>
-
-        <div class="fmt-demo">
-          <!-- DISPLAY -->
-          <div class="fmt-panel" id="panel-display">
-            <div class="mock-display">
-              <div class="game-frame">
-                <img class="game-gif" src="assets/display-ad.gif" alt="Display ad creative" />
-                <div class="blob"></div>
-                <div class="blob b2"></div>
-                <div class="blob b3"></div>
-              </div>
-              <div class="display-ad">
-                <div class="top">LEVEL UP<span class="cta-mini">Install</span></div>
-                <div class="body">
-                  <b>Your brand here</b>
-                  <span>300×250 · IAB standard</span>
-                  <div class="adlabel">Sponsored · CazHype</div>
+        <div class="fmt-right">
+          <div class="fmt-demo">
+            <!-- DISPLAY -->
+            <div class="fmt-panel" id="panel-display">
+              <div class="mock-display">
+                <div class="game-frame">
+                  <img class="game-gif" src="assets/display-ad.gif" alt="Display ad creative" />
+                  <div class="blob"></div>
+                  <div class="blob b2"></div>
+                  <div class="blob b3"></div>
+                </div>
+                <div class="display-ad">
+                  <div class="top">LEVEL UP<span class="cta-mini">Install</span></div>
+                  <div class="body">
+                    <b>Your brand here</b>
+                    <span>300×250 · IAB standard</span>
+                    <div class="adlabel">Sponsored · CazHype</div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <!-- VIDEO -->
-          <div class="fmt-panel" id="panel-video">
-            <div class="mock-video">
-              <div class="video-frame">
-                <video class="video-frame-media" autoplay muted loop playsinline preload="auto">
-                  <source src="assets/video-ad.mp4" type="video/mp4" />
-                </video>
-                <div class="video-skip">Skip in 3s</div>
-                <div class="timer">0:06 / 0:15</div>
-                <div class="progress"><i></i></div>
-              </div>
-              <div class="video-endcard">
-                <div class="ic"></div>
-                <div><b>Download the game</b><span>Reward unlocked · +50 coins</span></div>
-                <a href="#" class="btn btn-white">Install</a>
+            <!-- VIDEO -->
+            <div class="fmt-panel" id="panel-video">
+              <div class="mock-video">
+                <div class="video-frame">
+                  <video class="video-frame-media" autoplay muted loop playsinline preload="auto">
+                    <source src="assets/video-ad.mp4" type="video/mp4" />
+                  </video>
+                  <div class="video-skip">Skip in 3s</div>
+                  <div class="timer">0:06 / 0:15</div>
+                  <div class="progress"><i></i></div>
+                </div>
+                <div class="video-endcard">
+                  <div class="ic"></div>
+                  <div><b>Download the game</b><span>Reward unlocked · +50 coins</span></div>
+                  <a href="#" class="btn btn-white">Install</a>
+                </div>
               </div>
             </div>
-          </div>
-          <!-- CTV -->
-          <div class="fmt-panel active" id="panel-ctv">
-            <div class="mock-ctv">
+            <!-- CTV -->
+            <div class="fmt-panel active" id="panel-ctv">
               <div class="ctv-tv-mock">
                 <div class="tv-bar">
                   <span>LG webOS · home</span>
@@ -1075,26 +1087,16 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
                   <div class="tv-row"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
                 </div>
               </div>
-              <div class="ctv-info">
-                <h4>Own the first screen</h4>
-                <ul>
-                  <li>17 placements across 7 TV operating systems</li>
-                  <li>One 16:9 master creative feeds every platform</li>
-                  <li>Zero-scroll, 100% viewable masthead real estate</li>
-                  <li>Premium TV OS only — fully brand-safe context</li>
-                </ul>
-              </div>
             </div>
           </div>
-        </div>
-
-        <div class="fmt-cta">
           <div class="fmt-spec">
             <div class="spec"><b id="specCpm">$16.50</b>avg CPM</div>
             <div class="spec"><b id="specCtr">3.6%</b>avg CTR</div>
             <div class="spec"><b id="specVtr">97%</b>viewability</div>
           </div>
-          <a href="spo-report.html" class="btn btn-primary" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">Get the 2026 SPO report <span class="arr">→</span></a>
+          <div class="fmt-cta-btn">
+            <a href="spo-report.html" class="btn btn-primary" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">Get the 2026 SPO report <span class="arr">→</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -1435,8 +1437,8 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
         <h2 style="margin-top:18px">Ready to level-up your reach?</h2>
         <p>Download our intelligence-led supply-path outlook for 2026 — benchmarks, formats, AI clustering, and where casual-games ad spend is heading next year.</p>
         <div class="cta-row">
-          <a href="#" class="btn btn-white" data-magnetic>Download the report <span class="arr">→</span></a>
-          <a href="#contact" class="btn btn-ghost light" data-magnetic>Talk to our team</a>
+          <a href="spo-report.html" class="btn btn-white" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">Download the report <span class="arr">→</span></a>
+          <a href="#contact" class="btn btn-ghost light" data-magnetic onclick="if(window.gtag){gtag('event','contact_click')}">Talk to our team</a>
         </div>
       </div>
     </div>
