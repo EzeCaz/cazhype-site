@@ -127,6 +127,19 @@ async function detectMode(): Promise<"postgres" | "local"> {
   return cachedMode;
 }
 
+// ---------- seed data fallback ----------
+// When Postgres is unavailable and no local file exists, use the seed data
+import seedData from "./blog-seed.json";
+
+function getSeedPostBySlug(slug: string): BlogPost | null {
+  const post = (seedData as BlogPost[]).find((p) => p.slug === slug);
+  return post ?? null;
+}
+
+function getSeedPublishedPosts(): BlogPost[] {
+  return (seedData as BlogPost[]).filter((p) => p.published !== false);
+}
+
 // ---------- local JSON-file store ----------
 
 const LOCAL_DIR = path.join(process.cwd(), "data");
@@ -352,16 +365,21 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     }
   }
   const store = await readLocal();
-  return store.posts.slice().sort((a, b) => {
+  const localPosts = store.posts.slice().sort((a, b) => {
     const ta = new Date(a.date || a.createdAt).getTime();
     const tb = new Date(b.date || b.createdAt).getTime();
     return tb - ta;
   });
+  if (localPosts.length > 0) return localPosts;
+  // Final fallback: seed data
+  return getSeedPublishedPosts();
 }
 
 export async function getPublishedPosts(): Promise<BlogPost[]> {
   const all = await getAllPosts();
-  return all.filter((p) => p.published);
+  if (all.length > 0) return all.filter((p) => p.published);
+  // Fallback to seed data if DB is empty/unavailable
+  return getSeedPublishedPosts();
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
@@ -382,18 +400,26 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
            LIMIT 1`,
           [slug],
         );
-        if (result.rows.length === 0) return null;
+        if (result.rows.length === 0) {
+          // Not in DB — try seed data as fallback
+          return getSeedPostBySlug(slug);
+        }
         return rowToPost(result.rows[0] as DbRow);
       } finally {
         client.release();
       }
     } catch (err) {
-      console.error("[blog-db] Postgres getBySlug failed, falling back to local:", err);
+      console.error("[blog-db] Postgres getBySlug failed, using seed data:", err);
       cachedMode = "local";
+      // Fall through to seed data fallback
     }
   }
+  // Try local file first, then seed data
   const store = await readLocal();
-  return store.posts.find((p) => p.slug === slug) ?? null;
+  const local = store.posts.find((p) => p.slug === slug);
+  if (local) return local;
+  // Final fallback: seed data (always available)
+  return getSeedPostBySlug(slug);
 }
 
 export async function createPost(data: NewBlogPost): Promise<BlogPost> {

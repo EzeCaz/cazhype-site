@@ -10,6 +10,15 @@ import {
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+export const revalidate = 0;
+
+// Pre-generate all blog post pages at build time from seed data
+import seedData from "@/lib/blog-seed.json";
+export function generateStaticParams() {
+  return (seedData as Array<{ slug: string }>).map((post) => ({
+    slug: post.slug,
+  }));
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;

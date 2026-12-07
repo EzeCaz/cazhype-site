@@ -4,6 +4,7 @@ import { getPublishedPosts, seedIfEmpty, type BlogPost } from "@/lib/blog-db";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+export const revalidate = 0;
 
 function formatDate(iso: string): string {
   if (!iso) return "";
