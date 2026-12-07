@@ -122,9 +122,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <main>
         <section className="post-hero">
           <div className="blog-wrap post-hero-inner">
-            {post.postType && (
-              <span className="blog-eyebrow">{post.postType}</span>
-            )}
+            <span className="blog-post-logo" role="img" aria-label="Cazhype"></span>
             <h1 className="post-title">
               <span className="blog-grad-text">{post.title}</span>
             </h1>

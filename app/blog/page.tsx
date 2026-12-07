@@ -119,9 +119,7 @@ export default async function BlogIndexPage() {
                 >
                   <Cover post={post} />
                   <div className="blog-card-body">
-                    {post.postType && (
-                      <span className="blog-card-type">{post.postType}</span>
-                    )}
+                    <span className="blog-card-logo" role="img" aria-label="Cazhype"></span>
                     <h3 className="blog-card-title">{post.title}</h3>
                     {post.excerpt && (
                       <p className="blog-card-excerpt">{post.excerpt}</p>

@@ -737,7 +737,7 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
 .blog-carousel-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--ink-3)}
 .blog-carousel-cover img,.blog-carousel-cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .blog-carousel-card:hover .blog-carousel-cover img{transform:scale(1.05)}
-.blog-carousel-type{position:absolute;top:14px;left:14px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:5px 10px;border-radius:30px;background:rgba(22,18,26,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
+.blog-carousel-logo{position:absolute;top:14px;left:14px;width:60px;height:16px;background:linear-gradient(135deg,#3677EB 0%,#4FF0F3 28%,#FF01F8 56%,#3677EB 100%);background-size:300% 300%;-webkit-mask:url('assets/cazhype-logo.png') no-repeat center / contain;mask:url('assets/cazhype-logo.png') no-repeat center / contain;animation:logoFlow 6s linear infinite;border-radius:30px;background-color:rgba(22,18,26,.65);backdrop-filter:blur(8px);z-index:3}
 .blog-carousel-body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
 .blog-carousel-title{font-family:'Space Grotesk';font-weight:700;font-size:20px;line-height:1.18;color:#fff}
 .blog-carousel-excerpt{font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.55;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1987,7 +1987,7 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
       }else{
         coverInner='<div style="width:100%;height:100%;background:linear-gradient(135deg,rgba(54,119,235,.4),rgba(255,1,248,.3))"></div>';
       }
-      var typeBadge=post.postType?'<span class="blog-carousel-type">'+escapeHtml(post.postType)+'</span>':'';
+      var typeBadge='<span class="blog-carousel-logo"></span>';
       var excerpt=post.excerpt?'<div class="blog-carousel-excerpt">'+escapeHtml(post.excerpt)+'</div>':'';
       var tagsHtml='';
       if(post.tags&&post.tags.length){
