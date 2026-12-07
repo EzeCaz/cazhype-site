@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXKH923F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>2026 Strategic SPO Report — CazHype</title>
@@ -82,11 +90,14 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXKH923F" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <nav class="nav">
   <div class="wrap nav-inner">
     <a href="index.html" class="logo"><span class="logo-anim" role="img" aria-label="Casual Hype"></span></a>
-    <a href="index.html" class="nav-back">← Back to site</a>
+    <a href="index.html" class="nav-back" onclick="if(window.gtag){gtag('event','report_form')}">← Back to site</a>
   </div>
 </nav>
 
@@ -116,7 +127,7 @@ a{color:inherit;text-decoration:none}
         <div class="fgroup"><label>Email</label><input type="email" name="email" placeholder="jane@brand.com" required></div>
         <div class="fgroup"><label>Company Name</label><input type="text" name="company" placeholder="Your Company Ltd" required></div>
         <div class="fgroup"><label>Company Website URL</label><input type="url" name="website" placeholder="https://yourcompany.com" required></div>
-        <button type="submit" class="btn btn-primary">Download the full report <span class="arr">→</span></button>
+        <button type="submit" class="btn btn-primary" onclick="if(window.gtag){gtag('event','download_button')}">Download the full report <span class="arr">→</span></button>
         <p class="form-note">We'll send the report to your inbox and may contact you about CazHype solutions.</p>
       </form>
     </div>

@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXKH923F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -792,6 +800,20 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
   .fmt-stage{padding:22px}
   .hero-cta .btn{flex:1;justify-content:center}
   .logo-anim{width:130px;height:36px}
+  /* Mobile: format tabs horizontal + reordered sections */
+  .fmt-shell{display:flex!important;flex-direction:column!important;padding:16px}
+  .fmt-tabs{flex-direction:row!important;overflow-x:auto;gap:8px!important;margin-bottom:16px}
+  .fmt-tabs .fmt-tab{flex-shrink:0;padding:10px 12px;font-size:13px;gap:6px}
+  .fmt-tabs .fmt-tab .tnum{display:none}
+  .fmt-tabs .fmt-tab .tic{width:28px;height:28px}
+  .fmt-tabs-spacer{display:none}
+  .fmt-mini{order:-1!important;margin-bottom:16px;width:100%}
+  .fmt-mini .mv{font-size:28px}
+  .fmt-stage{order:0}
+  .fmt-meta{order:0}
+  .fmt-demo{order:1}
+  .fmt-cta{order:2}
+  .fmt-pill{display:inline-block;margin-bottom:12px}
   .shield-wrap{height:230px!important;transform:scale(.5);transform-origin:center;margin-bottom:-60px}
   .shield{width:140px;height:170px}
   .shield svg{width:100%;height:100%}
@@ -815,6 +837,9 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXKH923F" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- Custom cursor -->
 <div class="cursor-ring" id="cring"></div>
@@ -835,8 +860,8 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
       <a href="#team" data-magnetic>Team</a>
     </div>
     <div class="nav-cta">
-      <a href="spo-report.html" class="btn btn-ghost" data-magnetic>2026 SPO Report</a>
-      <a href="#contact" class="btn btn-magenta" data-magnetic>Contact</a>
+      <a href="spo-report.html" class="btn btn-ghost" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">2026 SPO Report</a>
+      <a href="#contact" class="btn btn-magenta" data-magnetic onclick="if(window.gtag){gtag('event','contact_click')}">Contact</a>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -850,7 +875,7 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
   <a href="#team">Team</a>
   <a href="/blog">Blog</a>
   <a href="spo-report.html">2026 SPO Report</a>
-  <a href="#contact" class="btn btn-magenta">Contact us</a>
+  <a href="#contact" class="btn btn-magenta" onclick="if(window.gtag){gtag('event','contact_click')}">Contact us</a>
 </div>
 
 
@@ -877,7 +902,7 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
       <h1 class="reveal d1">Programmatic ads,<br><span class="grad">built for gamers.</span></h1>
       <p class="lead reveal d2">CazHype is an independent media company for casual games. We help brands &amp; agencies advertise smarter at scale — powered by deep-learning AI, first-party data, and brand-safe supply across display, video &amp; CTV.</p>
       <div class="hero-cta reveal d3">
-        <a href="spo-report.html" class="btn btn-primary" data-magnetic>Download 2026 SPO Report <span class="arr">→</span></a>
+        <a href="spo-report.html" class="btn btn-primary" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">Download 2026 SPO Report <span class="arr">→</span></a>
         <a href="#contact" class="btn btn-ghost light" data-magnetic>Talk to our team</a>
       </div>
       <div class="hero-chips reveal d4">
@@ -1069,7 +1094,7 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
             <div class="spec"><b id="specCtr">3.6%</b>avg CTR</div>
             <div class="spec"><b id="specVtr">97%</b>viewability</div>
           </div>
-          <a href="spo-report.html" class="btn btn-primary" data-magnetic>Get the 2026 SPO report <span class="arr">→</span></a>
+          <a href="spo-report.html" class="btn btn-primary" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">Get the 2026 SPO report <span class="arr">→</span></a>
         </div>
       </div>
     </div>
@@ -1457,7 +1482,7 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
           <div class="fgroup"><label>Website</label><input type="url" name="website" placeholder="https://acme.com"></div>
         </div>
         <div class="fgroup"><label>What do you need?</label><textarea name="message" placeholder="Tell us about your campaign goals, budget range, target geo…"></textarea></div>
-        <button type="submit" class="btn btn-magnetic" data-magnetic>Send message <span class="arr">→</span></button>
+        <button type="submit" class="btn btn-magnetic" data-magnetic onclick="if(window.gtag){gtag('event','message_sent')}">Send message <span class="arr">→</span></button>
       </form>
     </div>
   </div>
