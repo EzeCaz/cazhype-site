@@ -381,7 +381,7 @@ section{position:relative}
 .fmt-right .fmt-spec .spec{text-align:center}
 .fmt-tabs{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;justify-content:center}
 .fmt-tabs-spacer{display:none}
-.fmt-mini{background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:193px;margin:0 auto;text-align:center}
+.fmt-mini{background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:386px;margin:0 auto;text-align:center}
 .fmt-mini .ml{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .fmt-mini .ml::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue);animation:pulse 1.6s infinite}
 .fmt-mini .mv{font-family:'Space Grotesk';font-weight:700;font-size:22px;color:#fff;line-height:1.1}
@@ -489,7 +489,9 @@ section{position:relative}
 .ctv-info li{font-size:13px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px}
 .ctv-info li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--turquoise)}
 
-.fmt-spec{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}
+.fmt-spec{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+.fmt-left .fmt-spec{justify-content:flex-start}
+.fmt-left .fmt-spec .spec{text-align:left}
 .spec{font-size:12px;color:rgba(255,255,255,.6);text-align:center}
 .spec b{display:block;color:#fff;font-family:'Space Grotesk';font-size:15px;margin-bottom:2px}
 .fmt-cta-btn{margin-top:16px;display:flex;justify-content:center}
@@ -497,7 +499,7 @@ section{position:relative}
 /* ============================================================
    AI TECHNOLOGY
 ============================================================ */
-.tech{position:relative;overflow:hidden;padding-bottom:33px}
+.tech{position:relative;overflow:hidden;padding-bottom:16px}
 .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .tech-vis{position:relative;min-height:400px;background:linear-gradient(135deg,var(--ink),var(--ink-2));border-radius:28px;overflow:hidden;border:1px solid var(--line)}
 #tech-canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -517,7 +519,7 @@ section{position:relative}
 /* ============================================================
    BRAND SAFETY
 ============================================================ */
-.safety{background:linear-gradient(180deg,#fff,var(--cream));padding-top:33px}
+.safety{background:linear-gradient(180deg,#fff,var(--cream));padding-top:16px}
 .safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .shield-wrap{position:relative;min-height:400px;display:grid;place-items:center}
 .shield{position:relative;width:280px;height:340px}
@@ -812,8 +814,8 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
   .fmt-shell{padding:16px}
   .fmt-layout{grid-template-columns:1fr!important;gap:16px;display:flex;flex-direction:column}
   .fmt-left{display:flex;flex-direction:column}
-  .fmt-left .fmt-pill{order:1}
-  .fmt-right{order:2}
+  .fmt-right{order:1}
+  .fmt-left .fmt-pill{order:2}
   .fmt-left h3{order:3}
   .fmt-left p{order:4}
   .fmt-left .ctv-info{order:5}
@@ -1034,6 +1036,11 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
               <li>Premium TV OS only — fully brand-safe context</li>
             </ul>
           </div>
+          <div class="fmt-spec" id="fmtSpecLeft">
+            <div class="spec"><b id="specCpm">$16.50</b>avg CPM</div>
+            <div class="spec"><b id="specCtr">3.6%</b>avg CTR</div>
+            <div class="spec"><b id="specVtr">97%</b>viewability</div>
+          </div>
         </div>
         <div class="fmt-right">
           <div class="fmt-demo">
@@ -1099,11 +1106,6 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
                 </div>
               </div>
             </div>
-          </div>
-          <div class="fmt-spec">
-            <div class="spec"><b id="specCpm">$16.50</b>avg CPM</div>
-            <div class="spec"><b id="specCtr">3.6%</b>avg CTR</div>
-            <div class="spec"><b id="specVtr">97%</b>viewability</div>
           </div>
           <div class="fmt-cta-btn">
             <a href="spo-report.html" class="btn btn-primary" data-magnetic onclick="if(window.gtag){gtag('event','report_form')}">Get the 2026 SPO report <span class="arr">→</span></a>
