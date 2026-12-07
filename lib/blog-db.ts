@@ -129,15 +129,30 @@ async function detectMode(): Promise<"postgres" | "local"> {
 
 // ---------- seed data fallback ----------
 // When Postgres is unavailable and no local file exists, use the seed data
+// Read from filesystem at runtime (works in serverless functions)
 import seedData from "./blog-seed.json";
 
 function getSeedPostBySlug(slug: string): BlogPost | null {
-  const post = (seedData as BlogPost[]).find((p) => p.slug === slug);
-  return post ?? null;
+  const posts = seedData as BlogPost[];
+  const post = posts.find((p) => p.slug === slug);
+  if (!post) return null;
+  // Ensure all required fields have defaults
+  return {
+    ...post,
+    published: post.published !== false,
+    createdAt: post.createdAt || new Date().toISOString(),
+    updatedAt: post.updatedAt || new Date().toISOString(),
+  };
 }
 
 function getSeedPublishedPosts(): BlogPost[] {
-  return (seedData as BlogPost[]).filter((p) => p.published !== false);
+  const posts = seedData as BlogPost[];
+  return posts.map((p) => ({
+    ...p,
+    published: p.published !== false,
+    createdAt: p.createdAt || new Date().toISOString(),
+    updatedAt: p.updatedAt || new Date().toISOString(),
+  }));
 }
 
 // ---------- local JSON-file store ----------

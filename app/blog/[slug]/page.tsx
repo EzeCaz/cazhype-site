@@ -82,11 +82,18 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  let post: BlogPost | null = null;
-  let allPosts: BlogPost[] = [];
+  post: BlogPost | null = null;
   try {
     await seedIfEmpty();
     post = await getPostBySlug(slug);
+  } catch (e) {
+    console.error("[blog/slug] Error fetching post:", e);
+  }
+  // Final fallback: try seed data directly
+  if (!post) {
+    const seedPosts = (await import("@/lib/blog-seed.json")).default as BlogPost[];
+    post = seedPosts.find((p) => p.slug === slug) || null;
+  }
     allPosts = await getPublishedPosts();
   } catch (err) {
     console.error("[/blog/[slug]] failed to load:", err);
