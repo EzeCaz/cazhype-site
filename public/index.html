@@ -814,11 +814,12 @@ a.cinfo:hover{border-color:var(--magenta);transform:translateX(4px)}
   .fmt-shell{padding:16px}
   .fmt-layout{grid-template-columns:1fr!important;gap:16px;display:flex;flex-direction:column}
   .fmt-left{display:flex;flex-direction:column}
-  .fmt-right{order:1}
-  .fmt-left .fmt-pill{order:2}
-  .fmt-left h3{order:3}
-  .fmt-left p{order:4}
-  .fmt-left .ctv-info{order:5}
+  .fmt-right{order:0!important}
+  .fmt-left{order:1!important}
+  .fmt-left .fmt-pill{order:1}
+  .fmt-left h3{order:2}
+  .fmt-left p{order:3}
+  .fmt-left .ctv-info{order:4}
   .fmt-spec{order:3}
   .fmt-cta-btn{order:4}
   .fmt-tabs{flex-wrap:wrap;justify-content:center}
